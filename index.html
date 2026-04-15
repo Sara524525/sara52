@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeanBox - Comidas Saludables para Bajar de Peso</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2E7D32;
+            --primary-light: #4CAF50;
+            --secondary: #FF6F00;
+            --accent: #00BCD4;
+            --dark: #1B5E20;
+            --light: #E8F5E9;
+            --white: #ffffff;
+            --gray: #f5f5f5;
+            --text: #333333;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-nav {
+            background: var(--secondary);
+            color: white !important;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,111,0,0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--light) 0%, var(--white) 100%);
+            display: flex;
+            align-items: center;
+            padding: 6rem 5% 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(46,125,50,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .hero h1 .highlight {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #666;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(46,125,50,0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(46,125,50,0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 500px;
+            height: 500px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="%234CAF50" opacity="0.1"/><path d="M60 100 Q100 60 140 100 T180 100" stroke="%232E7D32" stroke-width="3" fill="none"/><circle cx="70" cy="90" r="8" fill="%23FF6F00"/><circle cx="130" cy="85" r="6" fill="%2300BCD4"/><circle cx="100" cy="120" r="10" fill="%234CAF50"/></svg>') center/contain no-repeat;
+        }
+
+        .floating-cards {
+            position: absolute;
+            right: 10%;
+            top: 20%;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .float-card {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 600;
+        }
+
+        .float-card .icon {
+            width: 40px;
+            height: 40px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* Promotions Section */
+        .promotions {
+            background: linear-gradient(135deg, var(--secondary) 0%, #FF8F00 100%);
+            padding: 3rem 5%;
+            color: white;
+            text-align: center;
+        }
+
+        .promo-banner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .promo-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .promo-badge {
+            background: white;
+            color: var(--secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 800;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Weekly Menu Section */
+        .weekly-menu {
+            padding: 5rem 5%;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .days-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .day-tab {
+            padding: 0.8rem 1.5rem;
+            background: var(--gray);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .day-tab.active, .day-tab:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .meal-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .meal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .meal-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--light) 0%, #C8E6C9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .meal-tag {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .meal-content {
+            padding: 1.5rem;
+        }
+
+        .meal-type {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .meal-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .meal-calories {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .meal-calories span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .meal-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 5rem 5%;
+            background: var(--gray);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 25px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            position: relative;
+            transition: transform 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .plan-features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .btn-plan {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-plan:hover {
+            background: var(--dark);
+        }
+
+        .pricing-card.featured .btn-plan {
+            background: var(--secondary);
+        }
+
+        /* Fitness Plan Section */
+        .fitness-plan {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            color: white;
+        }
+
+        .fitness-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .fitness-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .fitness-text p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .fitness-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .fitness-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .fitness-feature .icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .fitness-feature h4 {
+            margin-bottom: 0.3rem;
+        }
+
+        .fitness-feature p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        .workout-schedule {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .schedule-day {
+            background: rgba(255,255,255,0.1);
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .schedule-day:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .schedule-day .day-name {
+            font-weight: 700;
+        }
+
+        .schedule-day .workout-type {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .schedule-day .duration {
+            background: var(--secondary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Daily Healthy Plan Section */
+        .daily-plan {
+            padding: 5rem 5%;
+            background: var(--white);
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            max-width: 350px;
+            position: relative;
+            border: 2px solid var(--light);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 10px solid transparent;
+            border-left-color: var(--light);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::after {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 10px solid transparent;
+            border-right-color: var(--light);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px var(--primary);
+            z-index: 1;
+        }
+
+        .time-label {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content h3 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Order Section */
+        .order-section {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, var(--light) 0%, var(--white) 100%);
+            text-align: center;
+        }
+
+        .order-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .order-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 3rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .order-container h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .order-container p {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-order {
+            background: linear-gradient(135deg, var(--secondary) 0%, #FF8F00 100%);
+            color: white;
+            padding: 1.5rem 4rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(255,111,0,0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-order:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255,111,0,0.5);
+        }
+
+        .order-features {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .order-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--secondary);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-image, .floating-cards {
+                display: none;
+            }
+
+            .hero-content {
+                max-width: 100%;
+                text-align: center;
+            }
+
+            .fitness-content {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 60px;
+                padding-right: 0;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content::after,
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: -10px;
+                right: auto;
+                border-right-color: var(--light);
+                border-left-color: transparent;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Lean<span>Box</span> 🥗</div>
+        <ul class="nav-links">
+            <li><a href="#menu">Menú Semanal</a></li>
+            <li><a href="#precios">Precios</a></li>
+            <li><a href="#fitness">Plan Fitness</a></li>
+            <li><a href="#diario">Plan Diario</a></li>
+            <li><a href="#pedido" class="cta-nav">Hacer Pedido</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Transforma tu cuerpo con <span class="highlight">comida real</span></h1>
+            <p>Menús semanales saludables diseñados por nutricionistas para bajar de peso sin pasar hambre. Comida fresca, deliciosa y lista para comer.</p>
+            <div class="hero-buttons">
+                <a href="#pedido" class="btn-primary">Comenzar Ahora</a>
+                <a href="#menu" class="btn-secondary">Ver Menú</a>
+            </div>
+        </div>
+        <div class="floating-cards">
+            <div class="float-card">
+                <div class="icon">🔥</div>
+                <span>Pierde hasta 4kg/mes</span>
+            </div>
+            <div class="float-card">
+                <div class="icon">⚡</div>
+                <span>+85g proteína diaria</span>
+            </div>
+            <div class="float-card">
+                <div class="icon">🌱</div>
+                <span>100% ingredientes naturales</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotions -->
+    <section class="promotions">
+        <div class="promo-banner">
+            <div class="promo-item">
+                <span class="promo-badge">-30%</span>
+                <span>En tu primera semana con código LEAN30</span>
+            </div>
+            <div class="promo-item">
+                <span>🎁</span>
+                <span>Envío GRATIS en pedidos superiores a $150.000 COP</span>
+            </div>
+            <div class="promo-item">
+                <span>👥</span>
+                <span>Trae un amigo y ambos obtienen $20.000 COP de descuento</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weekly Menu -->
+    <section class="weekly-menu" id="menu">
+        <div class="section-header">
+            <h2>Menú Semanal Saludable</h2>
+            <p>5 comidas diarias diseñadas para mantenerte satisfecho mientras pierdes peso. Rotamos el menú cada semana para mantener la variedad.</p>
+        </div>
+
+        <div class="days-tabs">
+            <button class="day-tab active">Lunes</button>
+            <button class="day-tab">Martes</button>
+            <button class="day-tab">Miércoles</button>
+            <button class="day-tab">Jueves</button>
+            <button class="day-tab">Viernes</button>
+            <button class="day-tab">Sábado</button>
+            <button class="day-tab">Domingo</button>
+        </div>
+
+        <div class="menu-grid">
+            <div class="meal-card">
+                <div class="meal-image">
+                    <span>🥣</span>
+                    <span class="meal-tag">350 kcal</span>
+                </div>
+                <div class="meal-content">
+                    <div class="meal-type">Desayuno</div>
+                    <h3 class="meal-title">Avena Proteica con Frutos Rojos</h3>
+                    <div class="meal-calories">
+                        <span>🔥 350 kcal</span>
+                        <span>💪 18g proteína</span>
+                        <span>🌾 8g fibra</span>
+                    </div>
+                    <p class="meal-description">Avena en hojuelas cocida con leche de almendras, proteína whey, fresas, arándanos y semillas de chía.</p>
+                </div>
+            </div>
+
+            <div class="meal-card">
+                <div class="meal-image">
+                    <span>🥗</span>
+                    <span class="meal-tag">180 kcal</span>
+                </div>
+                <div class="meal-content">
+                    <div class="meal-type">Snack AM</div>
+                    <h3 class="meal-title">Yogurt Griego con Nueces</h3>
+                    <div class="meal-calories">
+                        <span>🔥 180 kcal</span>
+                        <span>💪 15g proteína</span>
+                        <span>🥜 10g grasas saludables</span>
+                    </div>
+                    <p class="meal-description">Yogurt griego natural sin azúcar con almendras, nueces y un toque de miel orgánica.</p>
+                </div>
+            </div>
+
+            <div class="meal-card">
+                <div class="meal-image">
+                    <span>🍱</span>
+                    <span class="meal-tag">450 kcal</span>
+                </div>
+                <div class="meal-content">
+                    <div class="meal-type">Almuerzo</div>
+                    <h3 class="meal-title">Bowl de Pollo y Quinoa</h3>
+                    <div class="meal-calories">
+                        <span>🔥 450 kcal</span>
+                        <span>💪 35g proteína</span>
+                        <span>🥬 12g fibra</span>
+                    </div>
+                    <p class="meal-description">Pechuga de pollo a la plancha, quinoa cocida, brócoli al vapor, aguacate y aderezo de limón-tahini.</p>
+                </div>
+            </div>
+
+            <div class="meal-card">
+                <div class="meal-image">
+                    <span>🍎</span>
+                    <span class="meal-tag">120 kcal</span>
+                </div>
+                <div class="meal-content">
+                    <div class="meal-type">Snack PM</div>
+                    <h3 class="meal-title">Manzana con Almendras</h3>
+                    <div class="meal-calories">
+                        <span>🔥 120 kcal</span>
+                        <span>💪 3g proteína</span>
+                        <span>🍎 5g fibra</span>
+                    </div>
+                    <p class="meal-description">Manzana verde fresca con 10 almendras naturales y canela.</p>
+                </div>
+            </div>
+
+            <div class="meal-card">
+                <div class="meal-image">
+                    <span>🐟</span>
+                    <span class="meal-tag">380 kcal</span>
+                </div>
+                <div class="meal-content">
+                    <div class="meal-type">Cena</div>
+                    <h3 class="meal-title">Salmón con Vegetales</h3>
+                    <div class="meal-calories">
+                        <span>🔥 380 kcal</span>
+                        <span>💪 32g proteína</span>
+                        <span>🐟 Omega-3</span>
+                    </div>
+                    <p class="meal-description">Filete de salmón al horno con espárragos, calabacín asado y batata al horno.</p>
+                </div>
+            </div>
+
+            <div class="meal-card">
+                <div class="meal-image">
+                    <span>🥤</span>
+                    <span class="meal-tag">90 kcal</span>
+                </div>
+                <div class="meal-content">
+                    <div class="meal-type">Snack Nocturno (Opcional)</div>
+                    <h3 class="meal-title">Batido Caseína</h3>
+                    <div class="meal-calories">
+                        <span>🔥 90 kcal</span>
+                        <span>💪 20g proteína</span>
+                        <span>🌙 Lenta digestión</span>
+                    </div>
+                    <p class="meal-description">Caseína micelar con leche descremada para recuperación muscular nocturna.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="precios">
+        <div class="section-header">
+            <h2>Planes y Precios</h2>
+            <p>Todos nuestros planes incluyen envío a domicilio en Bogotá, Medellín, Cali y Barranquilla. Sin contratos, cancela cuando quieras.</p>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3 class="plan-name">Plan Starter</h3>
+                <div class="plan-price">$89.900<span>/semana</span></div>
+                <p>Ideal para comenzar tu transformación</p>
+                <ul class="plan-features">
+                    <li>3 comidas diarias (Desayuno, Almuerzo, Cena)</li>
+                    <li>1 snack saludable</li>
+                    <li>Menú estándar sin personalización</li>
+                    <li>Guía de hidratación</li>
+                    <li>Envío 3 veces por semana</li>
+                </ul>
+                <button class="btn-plan" onclick="location.href='#pedido'">Seleccionar Plan</button>
+            </div>
+
+            <div class="pricing-card featured">
+                <span class="popular-badge">MÁS POPULAR</span>
+                <h3 class="plan-name">Plan Lean Pro</h3>
+                <div class="plan-price">$149.900<span>/semana</span></div>
+                <p>Resultados acelerados con plan completo</p>
+                <ul class="plan-features">
+                    <li>5 comidas diarias completas</li>
+                    <li>Plan fitness personalizado</li>
+                    <li>Menú personalizado según metas</li>
+                    <li>Consulta con nutricionista</li>
+                    <li>App de seguimiento</li>
+                    <li>Envío diario garantizado</li>
+                </ul>
+                <button class="btn-plan" onclick="location.href='#pedido'">Seleccionar Plan</button>
+            </div>
+
+            <div class="pricing-card">
+                <h3 class="plan-name">Plan Couple</h3>
+                <div class="plan-price">$249.900<span>/semana</span></div>
+                <p>Para parejas que entrenan juntas</p>
+                <ul class="plan-features">
+                    <li>5 comidas diarias para 2 personas</li>
+                    <li>2 planes fitness personalizados</li>
+                    <li>Descuento 20% vs plan individual</li>
+                    <li>2 consultas nutricionales mensuales</li>
+                    <li>Recetas exclusivas para parejas</li>
+                    <li>Envío prioritario</li>
+                </ul>
+                <button class="btn-plan" onclick="location.href='#pedido'">Seleccionar Plan</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fitness Plan -->
+    <section class="fitness-plan" id="fitness">
+        <div class="fitness-content">
+            <div class="fitness-text">
+                <h2>Tu Plan Fitness Integral</h2>
+                <p>No solo te damos comida, te damos una estrategia completa. Nuestro plan fitness está diseñado para maximizar la quema de grasa mientras mantienes tu masa muscular.</p>
+                
+                <div class="fitness-features">
+                    <div class="fitness-feature">
+                        <div class="icon">🏋️</div>
+                        <div>
+                            <h4>Entrenamiento de Fuerza</h4>
+                            <p>3-4 sesiones semanales enfocadas en mantener músculo</p>
+                        </div>
+                    </div>
+                    <div class="fitness-feature">
+                        <div class="icon">🏃</div>
+                        <div>
+                            <h4>Cardio HIIT</h4>
+                            <p>Sesiones de alta intensidad para quemar grasa</p>
+                        </div>
+                    </div>
+                    <div class="fitness-feature">
+                        <div class="icon">🧘</div>
+                        <div>
+                            <h4>Movilidad</h4>
+                            <p>Estiramientos y yoga para recuperación</p>
+                        </div>
+                    </div>
+                    <div class="fitness-feature">
+                        <div class="icon">📊</div>
+                        <div>
+                            <h4>Seguimiento</h4>
+                            <p>App para registrar progreso y ajustar macros</p>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#pedido" class="btn-primary" style="background: var(--secondary);">Obtener Mi Plan</a>
+            </div>
+
+            <div class="workout-schedule">
+                <h3 style="margin-bottom: 1.5rem; text-align: center;">Rutina Semanal Tipo</h3>
+                
+                <div class="schedule-day">
+                    <div>
+                        <div class="day-name">Lunes</div>
+                        <div class="workout-type">Pecho + Tríceps + HIIT</div>
+                    </div>
+                    <span class="duration">60 min</span>
+                </div>
+
+                <div class="schedule-day">
+                    <div>
+                        <div class="day-name">Martes</div>
+                        <div class="workout-type">Cardio en ayunas (caminata)</div>
+                    </div>
+                    <span class="duration">45 min</span>
+                </div>
+
+                <div class="schedule-day">
+                    <div>
+                        <div class="day-name">Miércoles</div>
+                        <div class="workout-type">Espalda + Bíceps + Core</div>
+                    </div>
+                    <span class="duration">60 min</span>
+                </div>
+
+                <div class="schedule-day">
+                    <div>
+                        <div class="day-name">Jueves</div>
+                        <div class="workout-type">Yoga / Movilidad</div>
+                    </div>
+                    <span class="duration">30 min</span>
+                </div>
+
+                <div class="schedule-day">
+                    <div>
+                        <div class="day-name">Viernes</div>
+                        <div class="workout-type">Piernas + Hombros + HIIT</div>
+                    </div>
+                    <span class="duration">70 min</span>
+                </div>
+
+                <div class="schedule-day">
+                    <div>
+                        <div class="day-name">Sábado</div>
+                        <div class="workout-type">Actividad al aire libre</div>
+                    </div>
+                    <span class="duration">Libre</span>
+                </div>
+
+                <div class="schedule-day">
+                    <div>
+                        <div class="day-name">Domingo</div>
+                        <div class="workout-type">Descanso activo</div>
+                    </div>
+                    <span class="duration">-</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Healthy Plan -->
+    <section class="daily-plan" id="diario">
+        <div class="section-header">
+            <h2>Tu Día Saludable con LeanBox</h2>
+            <p>Una rutina completa desde que despiertas hasta que duermes. Así es un día típico con nuestro plan:</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="time-label">6:00 AM - Despertar</div>
+                    <h3>Vaso de agua tibia con limón</h3>
+                    <p>Despierta tu metabolismo y prepara tu sistema digestivo para el día.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="time-label">6:30 AM - Cardio Opcional</div>
+                    <h3>Caminata o trote ligero</h3>
+                    <p>30-45 min de cardio en ayunas para maximizar la quema de grasa.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="time-label">8:00 AM - Desayuno LeanBox</div>
+                    <h3>Avena proteica + Café negro</h3>
+                    <p>Comienza con energía sostenida. Alto en proteína para saciedad.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="time-label">10:30 AM - Snack AM</div>
+                    <h3>Yogurt griego con frutos secos</h3>
+                    <p>Mantiene niveles estables de azúcar y evita antojos.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="time-label">1:00 PM - Almuerzo Principal</div>
+                    <h3>Bowl de proteína magra + carbohidratos complejos</h3>
+                    <p>La comida más grande del día. Pollo/pescado con quinoa o arroz integral.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="time-label">4:00 PM - Snack PM</div>
+                    <h3>Fruta + proteína</h3>
+                    <p>Pre-entreno natural. Manzana con almendras o plátano con crema de cacahuate.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="time-label">6:00 PM - Entrenamiento</div>
+                    <h3>Fuerza o HIIT</h3>
+                    <p>Entrena con energía de tu snack. 45-60 min de trabajo intenso.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="time-label">8:00 PM - Cena LeanBox</div>
+                    <h3>Proteína magra + vegetales</h3>
+                    <p>Cena ligera pero saciante. Salmón o pechuga con vegetales al vapor.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="time-label">10:00 PM - Descanso</div>
+                    <h3>Té de manzanilla + 8 horas de sueño</h3>
+                    <p>El descanso es cuando tu cuerpo quema grasa y recupera músculo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section class="order-section" id="pedido">
+        <div class="order-container">
+            <div class="order-icon">📱</div>
+            <h2>¡Haz Tu Pedido Ahora!</h2>
+            <p>Comienza tu transformación hoy mismo. Entrega en 24-48 horas. Pago contra entrega o en línea.</p>
+            
+            <a href="#" class="btn-order" onclick="alert('¡Gracias por tu interés! En una implementación real, esto abriría el formulario de pedido. Por ahora, llámanos al 300-123-4567'); return false;">
+                Hacer Pedido - Comenzar Ahora
+            </a>
+
+            <div class="order-features">
+                <div class="order-feature">
+                    <span>✓</span>
+                    <span>Pago seguro</span>
+                </div>
+                <div class="order-feature">
+                    <span>✓</span>
+                    <span>Entrega garantizada</span>
+                </div>
+                <div class="order-feature">
+                    <span>✓</span>
+                    <span>Satisfacción asegurada</span>
+                </div>
+                <div class="order-feature">
+                    <span>✓</span>
+                    <span>Cancela cuando quieras</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Lean<span>Box</span></div>
+            <p>Comida saludable que transforma vidas desde 2024</p>
+            
+            <div class="footer-links">
+                <a href="#menu">Menú</a>
+                <a href="#precios">Precios</a>
+                <a href="#fitness">Fitness</a>
+                <a href="#">Blog</a>
+                <a href="#">Contacto</a>
+                <a href="#">Términos</a>
+            </div>
+
+            <div class="social-links">
+                <a href="#">IG</a>
+                <a href="#">FB</a>
+                <a href="#">WA</a>
+                <a href="#">TK</a>
+            </div>
+
+            <p style="margin-top: 2rem; opacity: 0.6; font-size: 0.9rem;">
+                © 2024 LeanBox Colombia. Todos los derechos reservados.<br>
+                Precios en COP. Disponible en principales ciudades de Colombia.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Tab switching for days
+        const tabs = document.querySelectorAll('.day-tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                tabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+            }
+        });
+    </script>
+</body>
+</html>
